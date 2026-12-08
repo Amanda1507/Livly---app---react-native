@@ -35,7 +35,10 @@ jobs:
       - name: Gerar versão web
         run: npx expo export --platform web
 
-      - name: Preparar publicação
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Preparar arquivos
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -49,6 +52,6 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      - name: Publicar no GitHub Pages
+      - name: Publicar Livly
         id: deployment
         uses: actions/deploy-pages@v4
